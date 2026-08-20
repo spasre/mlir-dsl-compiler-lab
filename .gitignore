@@ -1,0 +1,14 @@
+/build
+/out
+/.cache
+*.obj
+*.o
+*.exe
+*.pdb
+*.ilk
+*.lib
+*.a
+*.exp
+*.ninja
+compile_commands.json
+
