@@ -8,6 +8,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 option(MLIR_DSL_BUILD_TOOLS "Build command-line tools" ON)
 option(MLIR_DSL_BUILD_TESTS "Build tests" ON)
+option(MLIR_DSL_ENABLE_TABLEGEN "Enable MLIR TableGen generation for the custom dialect" OFF)
 
 find_package(LLVM REQUIRED CONFIG)
 find_package(MLIR REQUIRED CONFIG)
@@ -28,6 +29,7 @@ include(AddMLIR)
 include_directories(${LLVM_INCLUDE_DIRS})
 include_directories(${MLIR_INCLUDE_DIRS})
 add_definitions(${LLVM_DEFINITIONS})
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 add_subdirectory(dialect)
 add_subdirectory(src)
@@ -40,4 +42,3 @@ if(MLIR_DSL_BUILD_TESTS)
   enable_testing()
   add_subdirectory(test)
 endif()
-

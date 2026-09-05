@@ -1,1 +1,16 @@
+Lowered IR 示例同样基于 `test/inputs/input1.dsl` 的优化后 AST：
 
+Emitted Lowered IR:
+module {
+  func.func @main() -> i64 {
+    %v0 = arith.constant 95 : i64
+    // store b -> %v0
+    return %v0 : i64
+  }
+}
+
+说明：
+- 这一层 IR 采用 `func.func` + `arith.*` 的风格，明显比 high-level IR 更接近标准 MLIR 方言组合。
+- `arithdsl.constant` 被降为 `arith.constant`。
+- 高层“变量赋值”的语义被弱化为一个值绑定过程，最终函数返回最后一条赋值的结果。
+- 如果后续继续做真正 MLIR 工程化，这一层最自然的扩展方向是接 LLVM Dialect 或 ExecutionEngine。

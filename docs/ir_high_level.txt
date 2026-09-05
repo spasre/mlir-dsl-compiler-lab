@@ -1,1 +1,24 @@
+High-Level IR 示例基于 `test/inputs/input1.dsl` 的优化后 AST：
 
+Source:
+  a = 10 + 20 * 5
+  b = a - 15
+
+Optimized AST:
+  Program
+    AssignStmt(name=b)
+      IntegerExpr(value=95)
+
+Emitted High-Level IR:
+module {
+  arithdsl.program {
+    %v0 = arithdsl.constant 95 : i64
+    // bind b = %v0
+  }
+}
+
+说明：
+- 这一层 IR 不是依赖真实 TableGen 生成的 operation，而是用文本形式模拟 `arithdsl` 方言。
+- `arithdsl.constant`、`arithdsl.add/sub/mul/div` 体现“源语言语义还比较明显”的阶段。
+- 变量名不直接成为 SSA value，而是通过注释表达“变量绑定到某个 SSA 值”。
+- 这样设计的目的是让面试时更容易说明“自定义方言层”和“后续 lowering 层”的区别。

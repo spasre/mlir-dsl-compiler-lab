@@ -1,7 +1,11 @@
+#include "arithdsl/Main/CompilerDriver.h"
+
 #include <iostream>
 
-int main() {
-  std::cout << "toy_main skeleton" << std::endl;
-  return 0;
+namespace arithdsl {
+
+void printDriverBanner(std::ostream &os) {
+  os << "arithdsl compiler driver" << std::endl;
 }
 
+} // namespace arithdsl

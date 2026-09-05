@@ -1,1 +1,44 @@
+优化前后对比采用 `test/inputs/input2.dsl`：
 
+Source:
+  x = (3 + 7) * (10 - 2)
+  y = x / 4
+
+Raw AST 的核心语义：
+- 先构造 `(3 + 7)`、`(10 - 2)` 两棵子树
+- 再构造乘法
+- 最后通过变量 `x` 参与除法计算
+
+Optimized AST:
+  Program
+    AssignStmt(name=y)
+      IntegerExpr(value=20)
+
+优化效果拆解：
+1. 常量折叠：`(3 + 7) -> 10`，`(10 - 2) -> 8`，`10 * 8 -> 80`
+2. 常量传播：`x = 80` 后，`y = x / 4` 中的 `x` 被替换成 `80`
+3. 死赋值删除：`x` 不再是最终 live 变量，因此删除 `x = 80`
+
+优化前更接近“源码结构”，优化后更接近“可直接执行结果”。
+
+优化后 High-Level IR:
+module {
+  arithdsl.program {
+    %v0 = arithdsl.constant 20 : i64
+    // bind y = %v0
+  }
+}
+
+优化后 Lowered IR:
+module {
+  func.func @main() -> i64 {
+    %v0 = arith.constant 20 : i64
+    // store y -> %v0
+    return %v0 : i64
+  }
+}
+
+面试表达建议：
+- 先说“我把前端完整打通了”
+- 再说“我在 AST 层做了轻量优化，先验证语义正确性”
+- 最后说“优化后的结果再映射到 SSA 风格 IR，便于继续做 lowering”

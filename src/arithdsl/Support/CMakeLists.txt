@@ -3,3 +3,7 @@ add_library(mlir_dsl_support
   Utils.cpp
 )
 
+target_include_directories(mlir_dsl_support
+  PUBLIC
+    ${CMAKE_SOURCE_DIR}/include
+)

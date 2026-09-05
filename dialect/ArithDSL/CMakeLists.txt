@@ -1,2 +1,11 @@
-# Dialect definition files will be wired into TableGen here later.
+if(MLIR_DSL_ENABLE_TABLEGEN)
+  set(LLVM_TARGET_DEFINITIONS ArithDSLDialect.td)
+  mlir_tablegen(ArithDSLDialect.h.inc -gen-dialect-decls)
+  mlir_tablegen(ArithDSLDialect.cpp.inc -gen-dialect-defs)
+  add_public_tablegen_target(ArithDSLDialectIncGen)
 
+  set(LLVM_TARGET_DEFINITIONS ArithDSLOps.td)
+  mlir_tablegen(ArithDSLOps.h.inc -gen-op-decls)
+  mlir_tablegen(ArithDSLOps.cpp.inc -gen-op-defs)
+  add_public_tablegen_target(ArithDSLOpsIncGen)
+endif()
